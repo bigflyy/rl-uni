@@ -1,0 +1,4 @@
+evaluate initial 3 done in 30 s
+evaluate sarsa 3 done in 26 s
+evaluate q 3 done in 37 s
+evaluate vpg 3 done in 261 s
