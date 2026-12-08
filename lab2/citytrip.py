@@ -403,7 +403,7 @@ CRASH_RISK_PER_STEP = 1 - 0.71 ** (1 / 201)      # средний риск ав�
 
 
 def decay_schedule(init_value, min_value, decay_ratio, n_steps, log_start=-2, log_base=10):
-    """Убывание параметра по логарифмической шкале (функция из практик курса, RL_ex_06)."""
+    """Убывание параметра по логарифмической шкале."""
     decay_steps = int(n_steps * decay_ratio)
     values = np.logspace(log_start, 0, decay_steps, base=log_base, endpoint=True)[::-1]
     values = (values - values.min()) / (values.max() - values.min())
@@ -485,7 +485,7 @@ def train(city, agents, n_trips, seed=0, log_every=500):
 # стратегии, поэтому до обучения жадный выбор по ней повторяет "Нетерпеливого кратчайшего" (с точностью
 # до того, что таблица видит не сами машины, а только флаги опасности).
 #
-# Обновление (лекция RL4): `Q(s,a) += alpha * (цель - Q(s,a))`, где цель
+# Обновление: `Q(s,a) += alpha * (цель - Q(s,a))`, где цель
 # * SARSA: `r + gamma * Q(s', a')`, a' - действие, которое курьер действительно выберет;
 # * Q-обучение: `r + gamma * max Q(s', .)` - лучшее действие в следующем состоянии.
 
@@ -600,7 +600,7 @@ def collect_initial_states(city, n_couriers, n_trips=300, seed=0):
     return np.array(xs), np.array(legals), np.array(scores, dtype=np.float32)
 
 # %% [markdown]
-# ## 11. DQN (лекция RL5, вариант Double DQN)
+# ## 11. DQN (вариант Double DQN)
 #
 # Таблицу заменяет сеть 74 -> 128 -> 128 -> 5, выдающая Q всех действий. Для устойчивости:
 # * буфер опыта: обучение на псевдослучайных пакетах из последних 50 000 шагов, а не на подряд идущих;
