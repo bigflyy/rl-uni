@@ -7,7 +7,7 @@
 упоминании; дополнительные таблицы и анимации - в отчёте и ноутбуке.
 Прежние варианты: old_style_blue/ (синий, 21 слайд), old_lab1style_27/ (27 слайдов, с правками автора).
 
-Запуск: python make_slides.py [путь.pptx] -> slides.pptx (нужны pandas, pillow, python-pptx; например из lab3/.venv)
+Запуск: python make_slides.py [путь.pptx] -> pres.pptx (нужны pandas, pillow, python-pptx; например из lab3/.venv)
 """
 import io
 import sys
@@ -365,7 +365,7 @@ add_text(slide, 0.89, 1.9, 14.9, 6.8, [
     "Стратегия курьера 1 почти не зависит от числа курьеров: меняется только поведение на перекрёстке встречи.",
     "Лучше всего сработали SARSA и Q-обучение; у DQN и VPG есть ошибки, которых нет у таблиц."], gap=26)
 
-# Путь можно передать аргументом (например, если slides.pptx открыт в PowerPoint)
-output = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "slides.pptx"
+# Путь можно передать аргументом (например, если pres.pptx открыт в PowerPoint)
+output = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "pres.pptx"
 presentation.save(output)
 print(f"{output.name}:", round(output.stat().st_size / 1e6, 1), "МБ,", len(presentation.slides), "слайдов")
