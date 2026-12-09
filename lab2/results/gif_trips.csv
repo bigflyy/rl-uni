@@ -19,3 +19,13 @@ gif_1courier_vpg_p002,1,доставка,201,0
 gif_3couriers_vpg_p0,1,доставка,205,0
 gif_3couriers_vpg_p0,2,доставка,152,0
 gif_3couriers_vpg_p0,3,доставка,124,0
+gif_2couriers_initial_p002,1,авария,279,0
+gif_2couriers_initial_p002,2,доставка,284,0
+gif_2couriers_q_p002,1,доставка,209,0
+gif_2couriers_q_p002,2,доставка,150,0
+gif_3couriers_initial_p002,1,авария,279,0
+gif_3couriers_initial_p002,2,доставка,284,0
+gif_3couriers_initial_p002,3,доставка,124,0
+gif_3couriers_q_p002,1,доставка,208,1
+gif_3couriers_q_p002,2,доставка,150,0
+gif_3couriers_q_p002,3,доставка,124,0

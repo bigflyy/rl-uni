@@ -486,6 +486,42 @@ show_gifs([f"gif_1courier_{s}_p002" for s in STRATEGIES], STRATEGIES)
 show_gifs([f"gif_3couriers_{s}_p0" for s in STRATEGIES], STRATEGIES)
 
 # %% [markdown]
+# ### Два и три курьера среди ботов, p = 0.02
+#
+# Та же встреча на центральном перекрёстке, но среди ботов. Поездка одна и та же для обеих стратегий: первая
+# проверочная поездка, в которой их исходы различаются (и для 2, и для 3 курьеров это сид 1000005).
+# Начальная стратегия: курьеры 1 (красный) и 2 (зелёный) снова и снова съезжаются и отступают у перекрёстка
+# (ещё на 200-м шаге оба там); курьер 1 так и не проезжает перекрёсток и на 279-м шаге попадает в аварию,
+# курьер 2 доставляет на 284-м. Q-обучение: курьер 2 уступает, курьер 1 проезжает; все курьеры доставляют,
+# курьер 1 - за 208-209 шагов.
+
+# %%
+# Начальная стратегия и Q-обучение при 2 и 3 курьерах и p = 0.02. Для каждого числа курьеров берётся первая
+# проверочная поездка, в которой исходы курьеров у двух стратегий различаются; поездка одна и та же для обеих.
+BOTS_STRATEGIES = ("initial", "q")
+
+
+def first_trip_where_strategies_differ(n_couriers, p=0.02, n_candidates=200):
+    policies = {s: strategy_policies(s, n_couriers) for s in BOTS_STRATEGIES}
+    for trip in range(n_candidates):
+        seed = TEST_SEED_BASE + trip
+        outcomes = {tuple(r["outcome"] for r in run_episode(city, policies[s], p, seed)[0]) for s in BOTS_STRATEGIES}
+        if len(outcomes) > 1:
+            return seed
+
+
+for n in (2, 3):
+    bots_seed = first_trip_where_strategies_differ(n)
+    print(f"{n} курьера: сид поездки {bots_seed}")
+    for strategy in BOTS_STRATEGIES:
+        name = f"gif_{n}couriers_{strategy}_p002"
+        gif_trips[name] = save_trip_gif(city, strategy, n, 0.02, bots_seed, name, max_frames=650)
+pd.DataFrame([{"gif": name, **result} for name, trip in gif_trips.items() for result in trip]).to_csv(
+    RESULTS_DIR / "gif_trips.csv", index=False)
+show_gifs([f"gif_2couriers_{s}_p002" for s in BOTS_STRATEGIES], BOTS_STRATEGIES)
+show_gifs([f"gif_3couriers_{s}_p002" for s in BOTS_STRATEGIES], BOTS_STRATEGIES)
+
+# %% [markdown]
 # ### Перекрёсток крупно и медленно
 #
 # Та же поездка трёх курьеров без ботов, только центральный перекрёсток (по 12 клеток в каждую сторону), шаги
