@@ -1,11 +1,8 @@
-"""Общие анимации для презентации: несколько готовых GIF рядом, кадры идут шаг в шаг.
+"""Одна анимация со всеми 5 стратегиями для презентации: три курьера без ботов, кадры идут шаг в шаг (сетка 3 + 2).
 
-1) Все 5 стратегий, три курьера без ботов (сетка 3 + 2) -> results/all_strategies_3couriers_p0.gif
-2) Начальная стратегия и Q-обучение, три курьера среди ботов, p = 0.02 (два рядом)
-   -> results/initial_vs_q_3couriers_p002.gif
-Собираются из анимаций results/gif_3couriers_<стратегия>_<p>.gif (их пишет ноутбук): кадр t общей анимации -
+Собирается из анимаций results/gif_3couriers_<стратегия>_p0.gif (их пишет ноутбук): кадр t общей анимации -
 кадры t всех панелей; стратегия, чья поездка уже закончилась, показывает свой последний кадр.
-Запуск: python all_strategies_gif.py (обе анимации; их же вызывает make_slides.py)
+Запуск: python all_strategies_gif.py -> results/all_strategies_3couriers_p0.gif (его же вызывает make_slides.py)
 """
 from pathlib import Path
 
@@ -55,11 +52,6 @@ def build(results=RESULTS):
     return build_grid(("initial", "sarsa", "q", "dqn", "vpg"), "p0", "all_strategies_3couriers_p0.gif", 3, results)
 
 
-def build_bots(results=RESULTS):
-    """Начальная стратегия и Q-обучение рядом, три курьера среди ботов (p = 0.02)."""
-    return build_grid(("initial", "q"), "p002", "initial_vs_q_3couriers_p002.gif", 2, results)
-
-
 if __name__ == "__main__":
-    for path in (build(), build_bots()):
-        print(path.name, round(path.stat().st_size / 1e6, 1), "МБ")
+    path = build()
+    print(path.name, round(path.stat().st_size / 1e6, 1), "МБ")
