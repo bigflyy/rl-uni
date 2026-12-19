@@ -29,4 +29,4 @@ python -m notebook courier_project.ipynb   # затем Run All
 - `build_map.py` — построение карты из OSM
 - `data/` — исходные данные и сетка карты
 - `results/` — CSV с результатами и графики
-- `outputs/` — отчёт (PDF, LaTeX) и презентация
+- `outputs/` — отчёт (PDF)
